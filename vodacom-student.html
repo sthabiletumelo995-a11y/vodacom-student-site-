@@ -1,0 +1,1429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vodacom Student Upgrade Hub | Exclusive Bursary Deals</title>
+    <meta name="description" content="Vodacom exclusive device upgrade deals for South African students. Special bundles for NSFAS, Funza Lushaka, and private bursary holders.">
+    <meta name="keywords" content="Vodacom student upgrade, NSFAS phone deals, bursary device bundles, student contracts South Africa">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vodacom-red: #E60000;
+            --vodacom-dark: #1A1A2E;
+            --student-blue: #0066CC;
+            --nsfas-green: #28A745;
+            --funza-orange: #FF6B35;
+            --private-purple: #6B2C91;
+            --light-bg: #F8F9FA;
+            --success: #00C851;
+            --warning: #FFBB33;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--light-bg);
+            color: var(--vodacom-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--vodacom-red);
+            text-decoration: none;
+        }
+
+        .student-badge {
+            background: linear-gradient(135deg, var(--student-blue), #0052a3);
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-left: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--vodacom-dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--vodacom-red);
+        }
+
+        /* Main Container */
+        .main-container {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Screen Management */
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero-student {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, var(--vodacom-dark) 0%, #2D1B69 100%);
+            color: white;
+            border-radius: 30px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-student::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(230,0,0,0.2) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-student h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, white, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-student p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Student Verification Cards */
+        .verification-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .verify-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .verify-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .verify-card.student {
+            border-color: var(--student-blue);
+        }
+
+        .verify-card.student:hover {
+            background: linear-gradient(135deg, #f0f7ff 0%, white 100%);
+        }
+
+        .verify-card.not-student {
+            border-color: #ddd;
+        }
+
+        .verify-card.not-student:hover {
+            border-color: #999;
+        }
+
+        .verify-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .verify-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .verify-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .check-mark {
+            width: 60px;
+            height: 60px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        /* Bursary Selection */
+        .bursary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .bursary-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 3px solid transparent;
+        }
+
+        .bursary-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+
+        .bursary-card.nsfas {
+            border-top: 5px solid var(--nsfas-green);
+        }
+
+        .bursary-card.nsfas:hover {
+            border-color: var(--nsfas-green);
+        }
+
+        .bursary-card.funza {
+            border-top: 5px solid var(--funza-orange);
+        }
+
+        .bursary-card.funza:hover {
+            border-color: var(--funza-orange);
+        }
+
+        .bursary-card.private {
+            border-top: 5px solid var(--private-purple);
+        }
+
+        .bursary-card.private:hover {
+            border-color: var(--private-purple);
+        }
+
+        .bursary-header {
+            padding: 2rem;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .bursary-card.nsfas .bursary-header {
+            background: linear-gradient(135deg, var(--nsfas-green), #1e7e34);
+        }
+
+        .bursary-card.funza .bursary-header {
+            background: linear-gradient(135deg, var(--funza-orange), #d84315);
+        }
+
+        .bursary-card.private .bursary-header {
+            background: linear-gradient(135deg, var(--private-purple), #4a148c);
+        }
+
+        .bursary-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .bursary-body {
+            padding: 2rem;
+        }
+
+        .benefit-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .benefit-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .benefit-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .select-btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .bursary-card.nsfas .select-btn {
+            background: var(--nsfas-green);
+            color: white;
+        }
+
+        .bursary-card.funza .select-btn {
+            background: var(--funza-orange);
+            color: white;
+        }
+
+        .bursary-card.private .select-btn {
+            background: var(--private-purple);
+            color: white;
+        }
+
+        .select-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Deals Section */
+        .deals-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .bursary-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .bursary-indicator.nsfas {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .bursary-indicator.funza {
+            background: #ffe0b2;
+            color: #e65100;
+        }
+
+        .bursary-indicator.private {
+            background: #e1bee7;
+            color: #4a148c;
+        }
+
+        .device-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .device-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .device-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 80px rgba(0,0,0,0.15);
+        }
+
+        .bundle-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, var(--vodacom-red), #ff4444);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 10;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(230,0,0,0.5); }
+            to { box-shadow: 0 0 25px rgba(230,0,0,0.8); }
+        }
+
+        .device-image {
+            height: 300px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .device-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to top, rgba(0,0,0,0.1), transparent);
+        }
+
+        .device-info {
+            padding: 2rem;
+        }
+
+        .device-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--vodacom-dark);
+        }
+
+        .device-specs {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .bundle-includes {
+            background: var(--light-bg);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .bundle-includes h4 {
+            margin-bottom: 1rem;
+            color: var(--vodacom-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .bundle-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .bundle-item {
+            background: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            border: 1px solid #ddd;
+        }
+
+        .pricing {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--vodacom-red);
+        }
+
+        .price-period {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .savings {
+            background: #d4edda;
+            color: #155724;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: linear-gradient(135deg, var(--vodacom-red), #ff4444);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(230,0,0,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(230,0,0,0.4);
+        }
+
+        .eligibility-check {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--vodacom-dark);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--student-blue);
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 2px solid #ddd;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            border-color: var(--vodacom-red);
+            color: var(--vodacom-red);
+        }
+
+        /* Non-student redirect */
+        .redirect-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 600px;
+            margin: 3rem auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .redirect-card h2 {
+            margin-bottom: 1rem;
+            color: var(--vodacom-dark);
+        }
+
+        .redirect-card p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .redirect-link {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: var(--vodacom-red);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+
+        .redirect-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230,0,0,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .bursary-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .verification-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-student h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .device-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-student {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 500px;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .close-modal {
+            margin-top: 2rem;
+            padding: 1rem 3rem;
+            background: var(--vodacom-red);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span>◆</span>
+            VODACOM
+            <span class="student-badge">🎓 STUDENT HUB</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#" onclick="showScreen('welcome')">Home</a></li>
+            <li><a href="#deals">Deals</a></li>
+            <li><a href="#help">Help</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-container">
+
+        <!-- SCREEN 1: Welcome & Student Verification -->
+        <div id="welcome-screen" class="screen active">
+            <div class="hero-student">
+                <div class="hero-content">
+                    <h1>Upgrade Your Student Life</h1>
+                    <p>Exclusive device bundles for South African students. Verify your student status to unlock special bursary-based deals.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <h2>Are you currently a registered student?</h2>
+                <p style="color: #666; margin-top: 0.5rem;">Select an option to continue</p>
+            </div>
+
+            <div class="verification-grid">
+                <div class="verify-card student" onclick="selectStudent(true)">
+                    <div class="check-mark">✓</div>
+                    <h3>Yes, I'm a Student</h3>
+                    <p>Access exclusive bursary-based device bundles with special student pricing and data deals.</p>
+                    <div style="margin-top: 1.5rem; color: var(--student-blue); font-weight: 700;">
+                        Unlock Special Deals →
+                    </div>
+                </div>
+
+                <div class="verify-card not-student" onclick="selectStudent(false)">
+                    <div style="font-size: 4rem; margin-bottom: 1.5rem;">👤</div>
+                    <h3>No, I'm Not a Student</h3>
+                    <p>Visit our regular upgrade portal for standard device deals and contract options.</p>
+                    <div style="margin-top: 1.5rem; color: #666; font-weight: 700;">
+                        Go to Standard Site →
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: white; border-radius: 20px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                <h3 style="margin-bottom: 1rem;">🎓 Why Student Deals?</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; text-align: left;">
+                    <div>
+                        <strong style="color: var(--vodacom-red);">Up to 30% Off</strong>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Exclusive discounts on devices and data bundles</p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--vodacom-red);">Bursary Integration</strong>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Deals tailored to your specific bursary type</p>
+                    </div>
+                    <div>
+                        <strong style="color: var(--vodacom-red);">Study Bundles</strong>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Free accessories for academic success</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCREEN 2: Bursary Selection -->
+        <div id="bursary-screen" class="screen">
+            <button class="back-btn" onclick="showScreen('welcome')">← Back</button>
+            
+            <div class="deals-header">
+                <h2>Select Your Bursary Type</h2>
+                <p style="color: #666; margin-top: 0.5rem;">We've curated special device bundles based on your funding type</p>
+            </div>
+
+            <div class="bursary-grid">
+                <!-- NSFAS -->
+                <div class="bursary-card nsfas" onclick="selectBursary('nsfas')">
+                    <div class="bursary-header">
+                        <div class="bursary-icon">📚</div>
+                        <h3>NSFAS</h3>
+                        <p>National Student Financial Aid Scheme</p>
+                    </div>
+                    <div class="bursary-body">
+                        <ul class="benefit-list">
+                            <li>Affordable entry-level to mid-range devices</li>
+                            <li>10GB monthly data for 12 months</li>
+                            <li>Free screen protector & case</li>
+                            <li>No upfront deposit required</li>
+                            <li>Flexible payment terms</li>
+                        </ul>
+                        <button class="select-btn">View NSFAS Deals</button>
+                    </div>
+                </div>
+
+                <!-- Funza Lushaka -->
+                <div class="bursary-card funza" onclick="selectBursary('funza')">
+                    <div class="bursary-header">
+                        <div class="bursary-icon">👨‍🏫</div>
+                        <h3>Funza Lushaka</h3>
+                        <p>Teaching Bursary Programme</p>
+                    </div>
+                    <div class="bursary-body">
+                        <ul class="benefit-list">
+                            <li>Productivity-focused device bundles</li>
+                            <li>15GB monthly data + unlimited WhatsApp</li>
+                            <li>Free tablet or laptop option</li>
+                            <li>Educational app subscriptions included</li>
+                            <li>Priority technical support</li>
+                        </ul>
+                        <button class="select-btn">View Funza Deals</button>
+                    </div>
+                </div>
+
+                <!-- Private Bursary -->
+                <div class="bursary-card private" onclick="selectBursary('private')">
+                    <div class="bursary-header">
+                        <div class="bursary-icon">💼</div>
+                        <h3>Private Bursary</h3>
+                        <p>Corporate or Institutional Funding</p>
+                    </div>
+                    <div class="bursary-body">
+                        <ul class="benefit-list">
+                            <li>Premium flagship device options</li>
+                            <li>Unlimited calls + 20GB data</li>
+                            <li>Device insurance included</li>
+                            <li>Free wireless earbuds</li>
+                            <li>Exclusive lounge access vouchers</li>
+                        </ul>
+                        <button class="select-btn">View Private Deals</button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: white; border-radius: 20px;">
+                <p style="color: #666;">Don't see your bursary? <a href="#" style="color: var(--student-blue); font-weight: 600;">Contact us</a> for custom student verification.</p>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: NSFAS Deals -->
+        <div id="nsfas-deals" class="screen">
+            <button class="back-btn" onclick="showScreen('bursary')">← Back to Bursaries</button>
+            
+            <div class="deals-header">
+                <div class="bursary-indicator nsfas">
+                    📚 NSFAS Student Deals
+                </div>
+                <h2>Affordable Excellence for NSFAS Students</h2>
+                <p style="color: #666; margin-top: 0.5rem;">Budget-friendly bundles that don't compromise on quality</p>
+            </div>
+
+            <div class="device-grid">
+                <!-- Deal 1 -->
+                <div class="device-card">
+                    <div class="bundle-badge">BEST VALUE</div>
+                    <div class="device-image">📱</div>
+                    <div class="device-info">
+                        <h3 class="device-name">Samsung Galaxy A34 5G</h3>
+                        <p class="device-specs">128GB • 6GB RAM • 5000mAh Battery • 48MP Camera</p>
+                        
+                        <div class="bundle-includes">
+                            <h4>🎓 NSFAS Bundle Includes:</h4>
+                            <div class="bundle-items">
+                                <span class="bundle-item">10GB Data/Month</span>
+                                <span class="bundle-item">Protective Case</span>
+                                <span class="bundle-item">Screen Protector</span>
+                                <span class="bundle-item">Spotify Student</span>
+                                <span class="bundle-item">Microsoft 365</span>
+                            </div>
+                        </div>
+
+                        <div class="savings">Save R3,600 over 24 months</div>
+                        
+                        <div class="pricing">
+                            <span class="price">R399</span>
+                            <span class="price-period">/month x 24</span>
+                        </div>
+
+                        <button class="cta-button" onclick="selectDeal('Samsung A34', 399, 'nsfas')">
+                            Select This Bundle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deal 2 -->
+                <div class="device-card">
+                    <div class="bundle-badge">POPULAR</div>
+                    <div class="device-image">📱</div>
+                    <div class="device-info">
+                        <h3 class="device-name">Xiaomi Redmi Note 12 Pro</h3>
+                        <p class="device-specs">256GB • 8GB RAM • 67W Fast Charge • 108MP Camera</p>
+                        
+                        <div class="bundle-includes">
+                            <h4>🎓 NSFAS Bundle Includes:</h4>
+                            <div class="bundle-items">
+                                <span class="bundle-item">10GB Data/Month</span>
+                                <span class="bundle-item">Rugged Case</span>
+                                <span class="bundle-item">Power Bank</span>
+                                <span class="bundle-item">YouTube Premium</span>
+                                <span class="bundle-item">2yr Warranty</span>
+                            </div>
+                        </div>
+
+                        <div class="savings">Save R4,200 over 24 months</div>
+                        
+                        <div class="pricing">
+                            <span class="price">R449</span>
+                            <span class="price-period">/month x 24</span>
+                        </div>
+
+                        <button class="cta-button" onclick="selectDeal('Xiaomi Note 12 Pro', 449, 'nsfas')">
+                            Select This Bundle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deal 3 -->
+                <div class="device-card">
+                    <div class="device-image">📱</div>
+                    <div class="device-info">
+                        <h3 class="device-name">Huawei nova 11i</h3>
+                        <p class="device-specs">128GB • 6GB RAM • 5000mAh • 108MP Ultra Vision</p>
+                        
+                        <div class="bundle-includes">
+                            <h4>🎓 NSFAS Bundle Includes:</h4>
+                            <div class="bundle-items">
+                                <span class="bundle-item">10GB Data/Month</span>
+                                <span class="bundle-item">Flip Case</span>
+                                <span class="bundle-item">Earphones</span>
+                                <span class="bundle-item">Huawei Cloud 50GB</span>
+                                <span class="bundle-item">Study Apps Pack</span>
+                            </div>
+                        </div>
+
+                        <div class="savings">Save R2,800 over 24 months</div>
+                        
+                        <div class="pricing">
+                            <span class="price">R349</span>
+                            <span class="price-period">/month x 24</span>
+                        </div>
+
+                        <button class="cta-button" onclick="selectDeal('Huawei nova 11i', 349, 'nsfas')">
+                            Select This Bundle
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="eligibility-check">
+                <h3>📋 Quick Eligibility Check</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">Enter your details to verify NSFAS status and check upgrade eligibility</p>
+                
+                <form onsubmit="event.preventDefault(); checkEligibility();" style="max-width: 500px; margin: 0 auto;">
+                    <div class="form-group">
+                        <label>ID Number</label>
+                        <input type="text" placeholder="Enter your South African ID number" maxlength="13">
+                    </div>
+                    <div class="form-group">
+                        <label>Institution</label>
+                        <select>
+                            <option>Select your university/college</option>
+                            <option>University of Cape Town</option>
+                            <option>University of the Witwatersrand</option>
+                            <option>University of KwaZulu-Natal</option>
+                            <option>Tshwane University of Technology</option>
+                            <option>University of Johannesburg</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="cta-button" style="margin-top: 1rem;">
+                        Verify & Continue
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SCREEN 4: Funza Lushaka Deals -->
+        <div id="funza-deals" class="screen">
+            <button class="back-btn" onclick="showScreen('bursary')">← Back to Bursaries</button>
+            
+            <div class="deals-header">
+                <div class="bursary-indicator funza">
+                    👨‍🏫 Funza Lushaka Educator Deals
+                </div>
+                <h2>Professional Tools for Future Educators</h2>
+                <p style="color: #666; margin-top: 0.5rem;">Productivity-focused bundles for teaching students</p>
+            </div>
+
+            <div class="device-grid">
+                <!-- Deal 1 -->
+                <div class="device-card">
+                    <div class="bundle-badge">EDUCATOR CHOICE</div>
+                    <div class="device-image">📱💻</div>
+                    <div class="device-info">
+                        <h3 class="device-name">iPhone 14 + iPad Bundle</h3>
+                        <p class="device-specs">iPhone 14 128GB • iPad 10th Gen 64GB • Apple Pencil</p>
+                        
+                        <div class="bundle-includes">
+                            <h4>👨‍🏫 Funza Bundle Includes:</h4>
+                            <div class="bundle-items">
+                                <span class="bundle-item">15GB Data/Month</span>
+                                <span class="bundle-item">Unlimited WhatsApp</span>
+                                <span class="bundle-item">iCloud 200GB</span>
+                                <span class="bundle-item">GoodNotes App</span>
+                                <span class="bundle-item">Teaching Resources</span>
+                                <span class="bundle-item">Magic Keyboard</span>
+                            </div>
+                        </div>
+
+                        <div class="savings">Save R8,500 over 24 months</div>
+                        
+                        <div class="pricing">
+                            <span class="price">R899</span>
+                            <span class="price-period">/month x 24</span>
+                        </div>
+
+                        <button class="cta-button" onclick="selectDeal('iPhone 14 + iPad', 899, 'funza')">
+                            Select This Bundle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deal 2 -->
+                <div class="device-card">
+                    <div class="bundle-badge">BEST FOR STUDIES</div>
+                    <div class="device-image">📱</div>
+                    <div class="device-info">
+                        <h3 class="device-name">Samsung Galaxy S23 FE</h3>
+                        <p class="device-specs">256GB • 8GB RAM • S Pen Included • 4500mAh</p>
+                        
+                        <div class="bundle-includes">
+                            <h4>👨‍🏫 Funza Bundle Includes:</h4>
+                            <div class="bundle-items">
+                                <span class="bundle-item">15GB Data/Month</span>
+                                <span class="bundle-item">Unlimited Calls</span>
+                                <span class="bundle-item">Samsung Notes</span>
+                                <span class="bundle-item">Book Cover + Keyboard</span>
+                                <span class="bundle-item">LinkedIn Learning</span>
+                                <span class="bundle-item">Canva Pro</span>
+                            </div>
+                        </div>
+
+                        <div class="savings">Save R6,200 over 24 months</div>
+                        
+                        <div class="pricing">
+                            <span class="price">R749</span>
+                            <span class="price-period">/month x 24</span>
+                        </div>
+
+                        <button class="cta-button" onclick="selectDeal('Samsung S23 FE', 749, 'funza')">
+                            Select This Bundle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deal 3 -->
+                <div class="device-card">
+                    <div class="device-image">💻</div>
+                    <div class="device-info">
+                        <h3 class="device-name">Microsoft Surface Pro 9</h3>
+                        <p class="device-specs">i5 • 8GB RAM • 256GB SSD • 13" Touchscreen</p>
+                        
+                        <div class="bundle-includes">
+                            <h4>👨‍🏫 Funza Bundle Includes:</h4>
+                            <div class="bundle-items">
+                                <span class="bundle-item">15GB Data/Month</span>
+                                <span class="bundle-item">Type Cover Keyboard</span>
+                                <span class="bundle-item">Surface Pen</span>
+                                <span class="bundle-item">Microsoft 365 Edu</span>
+                                <span class="bundle-item">OneDrive 1TB</span>
+                                <span class="bundle-item">Minecraft Education</span>
+                            </div>
+                        </div>
+
+                        <div class="savings">Save R10,000 over 24 months</div>
+                        
+                        <div class="pricing">
+                            <span class="price">R1,199</span>
+                            <span class="price-period">/month x 24</span>
+                        </div>
+
+                        <button class="cta-button" onclick="selectDeal('Surface Pro 9', 1199, 'funza')">
+                            Select This Bundle
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="eligibility-check">
+                <h3>📋 Funza Lushaka Verification</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">Confirm your teaching bursary status</p>
+                
+                <form onsubmit="event.preventDefault(); checkEligibility();" style="max-width: 500px; margin: 0 auto;">
+                    <div class="form-group">
+                        <label>Funza Lushaka Reference Number</label>
+                        <input type="text" placeholder="e.g., FL2024001234">
+                    </div>
+                    <div class="form-group">
+                        <label>Teaching Phase</label>
+                        <select>
+                            <option>Select your phase</option>
+                            <option>Foundation Phase (Gr R-3)</option>
+                            <option>Intermediate Phase (Gr 4-6)</option>
+                            <option>Senior Phase (Gr 7-9)</option>
+                            <option>FET Phase (Gr 10-12)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="cta-button" style="margin-top: 1rem;">
+                        Verify Funza Status
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SCREEN 5: Private Bursary Deals -->
+        <div id="private-deals" class="screen">
+            <button class="back-btn" onclick="showScreen('bursary')">← Back to Bursaries</button>
+            
+            <div class="deals-header">
+                <div class="bursary-indicator private">
+                    💼 Private Bursary Premium Deals
+                </div>
+                <h2>Premium Excellence for Private Bursary Holders</h2>
+                <p style="color: #666; margin-top: 0.5rem;">Flagship devices with comprehensive lifestyle bundles</p>
+            </div>
+
+            <div class="device-grid">
+                <!-- Deal 1 -->
+                <div class="device-card">
+                    <div class="bundle-badge">FLAGSHIP</div>
+                    <div class="device-image">📱</div>
+                    <div class="device-info">
+                        <h3 class="device-name">iPhone 15 Pro Max</h3>
+                        <p class="device-specs">256GB • Titanium • A17 Pro Chip • 48MP Camera</p>
+                        
+                        <div class="bundle-includes">
+                            <h4>💼 Premium Bundle Includes:</h4>
+                            <div class="bundle-items">
+                                <span class="bundle-item">Unlimited Calls</span>
+                                <span class="bundle-item">20GB Data/Month</span>
+                                <span class="bundle-item">AirPods Pro 2</span>
+                                <span class="bundle-item">MagSafe Case</span>
+                                <span class="bundle-item">AppleCare+</span>
+                                <span class="bundle-item">iCloud 2TB</span>
+                                <span class="bundle-item">Airport Lounge Pass</span>
+                            </div>
+                        </div>
+
+                        <div class="savings">Save R12,000 over 24 months</div>
+                        
+                        <div class="pricing">
+                            <span class="price">R1,499</span>
+                            <span class="price-period">/month x 24</span>
+                        </div>
+
+                        <button class="cta-button" onclick="selectDeal('iPhone 15 Pro Max', 1499, 'private')">
+                            Select This Bundle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deal 2 -->
+                <div class="device-card">
+                    <div class="bundle-badge">POWER USER</div>
+                    <div class="device-image">📱</div>
+                    <div class="device-info">
+                        <h3 class="device-name">Samsung Galaxy S24 Ultra</h3>
+                        <p class="device-specs">512GB • 12GB RAM • S Pen • 200MP Camera • AI Features</p>
+                        
+                        <div class="bundle-includes">
+                            <h4>💼 Premium Bundle Includes:</h4>
+                            <div class="bundle-items">
+                                <span class="bundle-item">Unlimited Calls</span>
+                                <span class="bundle-item">20GB Data/Month</span>
+                                <span class="bundle-item">Galaxy Buds3 Pro</span>
+                                <span class="bundle-item">Smart View Cover</span>
+                                <span class="bundle-item">Samsung Care+</span>
+                                <span class="bundle-item">Galaxy Watch6</span>
+                                <span class="bundle-item">Netflix Premium</span>
+                            </div>
+                        </div>
+
+                        <div class="savings">Save R14,500 over 24 months</div>
+                        
+                        <div class="pricing">
+                            <span class="price">R1,399</span>
+                            <span class="price-period">/month x 24</span>
+                        </div>
+
+                        <button class="cta-button" onclick="selectDeal('Galaxy S24 Ultra', 1399, 'private')">
+                            Select This Bundle
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Deal 3 -->
+                <div class="device-card">
+                    <div class="bundle-badge">ECOSYSTEM</div>
+                    <div class="device-image">📱⌚</div>
+                    <div class="device-info">
+                        <h3 class="device-name">Google Pixel 8 Pro + Watch</h3>
+                        <p class="device-specs">256GB • Tensor G3 • 50MP Camera • Pixel Watch 2</p>
+                        
+                        <div class="bundle-includes">
+                            <h4>💼 Premium Bundle Includes:</h4>
+                            <div class="bundle-items">
+                                <span class="bundle-item">Unlimited Calls</span>
+                                <span class="bundle-item">20GB Data/Month</span>
+                                <span class="bundle-item">Pixel Buds Pro</span>
+                                <span class="bundle-item">Pixel Stand</span>
+                                <span class="bundle-item">Preferred Care</span>
+                                <span class="bundle-item">YouTube Premium</span>
+                                <span class="bundle-item">Google One 2TB</span>
+                            </div>
+                        </div>
+
+                        <div class="savings">Save R11,200 over 24 months</div>
+                        
+                        <div class="pricing">
+                            <span class="price">R1,299</span>
+                            <span class="price-period">/month x 24</span>
+                        </div>
+
+                        <button class="cta-button" onclick="selectDeal('Pixel 8 Pro Bundle', 1299, 'private')">
+                            Select This Bundle
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="eligibility-check">
+                <h3>📋 Private Bursary Verification</h3>
+                <p style="color: #666; margin-bottom: 1.5rem;">Verify your corporate or institutional bursary</p>
+                
+                <form onsubmit="event.preventDefault(); checkEligibility();" style="max-width: 500px; margin: 0 auto;">
+                    <div class="form-group">
+                        <label>Bursary Provider</label>
+                        <select>
+                            <option>Select provider</option>
+                            <option>Allan Gray Orbis Foundation</option>
+                            <option>Studietrust</option>
+                            <option>Shoprite Bursary</option>
+                            <option>Standard Bank Bursary</option>
+                            <option>Old Mutual Education Trust</option>
+                            <option>Other Corporate Bursary</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Student Number</label>
+                        <input type="text" placeholder="Enter your student number">
+                    </div>
+                    <div class="form-group">
+                        <label>Bursary Reference</label>
+                        <input type="text" placeholder="Bursary reference number">
+                    </div>
+                    <button type="submit" class="cta-button" style="margin-top: 1rem;">
+                        Verify Bursary
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SCREEN 6: Non-Student Redirect -->
+        <div id="non-student-screen" class="screen">
+            <div class="redirect-card">
+                <div style="font-size: 4rem; margin-bottom: 1.5rem;">🌐</div>
+                <h2>Visit Our Main Upgrade Portal</h2>
+                <p>This student hub is exclusively for registered students with active bursaries. For standard upgrade deals and contracts, please visit our main Vodacom upgrade page.</p>
+                
+                <a href="https://www.vodacom.co.za/upgrade" class="redirect-link" target="_blank">
+                    Go to Standard Upgrade Site
+                </a>
+                
+                <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+                    <p style="font-size: 0.9rem; color: #666;">
+                        Are you actually a student? <a href="#" onclick="showScreen('welcome')" style="color: var(--student-blue);">Go back</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-icon">✓</div>
+            <h2>Deal Selected!</h2>
+            <p style="margin: 1rem 0; color: #666;" id="modalText">
+                You've selected the Samsung Galaxy A34 5G bundle. Redirecting to verification...
+            </p>
+            <button class="close-modal" onclick="closeModal()">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        // Screen management
+        function showScreen(screenName) {
+            // Hide all screens
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            // Show requested screen
+            let screenId = '';
+            switch(screenName) {
+                case 'welcome':
+                    screenId = 'welcome-screen';
+                    break;
+                case 'bursary':
+                    screenId = 'bursary-screen';
+                    break;
+                case 'nsfas':
+                    screenId = 'nsfas-deals';
+                    break;
+                case 'funza':
+                    screenId = 'funza-deals';
+                    break;
+                case 'private':
+                    screenId = 'private-deals';
+                    break;
+                case 'non-student':
+                    screenId = 'non-student-screen';
+                    break;
+            }
+            
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Student selection
+        function selectStudent(isStudent) {
+            if (isStudent) {
+                showScreen('bursary');
+            } else {
+                showScreen('non-student');
+            }
+        }
+
+        // Bursary selection
+        function selectBursary(type) {
+            showScreen(type);
+        }
+
+        // Deal selection
+        function selectDeal(deviceName, price, bursaryType) {
+            const modal = document.getElementById('successModal');
+            const modalText = document.getElementById('modalText');
+            
+            let bursaryName = '';
+            switch(bursaryType) {
+                case 'nsfas': bursaryName = 'NSFAS'; break;
+                case 'funza': bursaryName = 'Funza Lushaka'; break;
+                case 'private': bursaryName = 'Private Bursary'; break;
+            }
+            
+            modalText.innerHTML = `
+                You've selected the <strong>${deviceName}</strong> bundle 
+                at <strong>R${price}/month</strong> with your ${bursaryName} benefits.<br><br>
+                Please complete the verification form to proceed with your upgrade.
+            `;
+            
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('active');
+            // In real implementation, this would redirect to checkout/verification
+            alert('In the real implementation, this would proceed to document upload and final verification.');
+        }
+
+        // Eligibility check simulation
+        function checkEligibility() {
+            const btn = event.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="loading"></span> Verifying...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                alert('✅ Eligibility confirmed! You qualify for these student deals. Please upload your student ID and bursary letter to proceed.');
+            }, 2000);
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('successModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
